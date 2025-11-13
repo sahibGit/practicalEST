@@ -1,0 +1,89 @@
+import java.util.*;
+
+class InvalidInputException extends Exception {
+    public InvalidInputException(String message) {
+        super(message);
+    }
+}
+
+class Student {
+    private String name;
+    private int age;
+    private String course;
+
+    public Student(String name, int age, String course) {
+        this.name = name;
+        this.age = age;
+        this.course = course;
+    }
+
+    public void display() {
+        System.out.println("\n--- Enrollment Successful ---");
+        System.out.println("Student Name : " + name);
+        System.out.println("Age          : " + age);
+        System.out.println("Course       : " + course);
+    }
+}
+
+public class UniversityEnrollment {
+
+    private static final String[] validCourses =
+            {"BCA", "BSc CS", "BBA", "BA", "BCom"};
+
+    public static boolean isValidCourse(String course) {
+        for (String c : validCourses) {
+            if (c.equalsIgnoreCase(course)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            // NAME INPUT
+            System.out.print("Enter Student Name: ");
+            String name = sc.nextLine().trim();
+            if (name.isEmpty())
+                throw new InvalidInputException("Name cannot be empty!");
+
+            // AGE INPUT
+            System.out.print("Enter Age (18-60): ");
+            int age;
+
+            try {
+                age = Integer.parseInt(sc.nextLine());
+            } catch (NumberFormatException e) {
+                throw new InvalidInputException("Age must be a valid number!");
+            }
+
+            if (age < 18 || age > 60)
+                throw new InvalidInputException("Age must be between 18 and 60!");
+
+            // COURSE INPUT
+            System.out.println("\nAvailable Courses:");
+            for (String c : validCourses) System.out.println(" - " + c);
+
+            System.out.print("\nEnter Course Name: ");
+            String course = sc.nextLine().trim();
+
+            if (!isValidCourse(course))
+                throw new InvalidInputException("Invalid course selected!");
+
+            // Create student object
+            Student s = new Student(name, age, course);
+            s.display();
+
+        } catch (InvalidInputException e) {
+            System.out.println("\nEnrollment Failed: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("\nUnexpected Error: " + e.getMessage());
+        } finally {
+            sc.close();
+            System.out.println("\nProgram Ended.");
+        }
+    }
+}
